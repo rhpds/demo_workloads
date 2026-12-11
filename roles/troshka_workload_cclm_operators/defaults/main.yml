@@ -1,8 +1,8 @@
 ---
 # Operator channels for nested CCLM lab — mirrored from source cluster.
 # Default source is the cluster's redhat-operators (matches the OCP major).
-# Packages absent from OCP 5.x early indexes pin source to the supplemental
-# v4.22 CatalogSource created by ensure_supplemental_catalog.yml.
+# Supplemental v4.22 CatalogSource is still created for fallback; current
+# inventory pins every Subscription to redhat-operators.
 cclm_operator_source: redhat-operators
 cclm_operator_source_namespace: openshift-marketplace
 
@@ -19,10 +19,10 @@ cclm_supplemental_catalog_ready_delay: 10
 # Empty target_namespaces → AllNamespaces OperatorGroup (spec {}).
 cclm_operators:
   - package: advanced-cluster-management
-    channel: release-2.17
+    channel: stable-5.0
     namespace: open-cluster-management
     operatorgroup: open-cluster-management-r6cnr
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces:
       - open-cluster-management
   - package: ansible-automation-platform-operator
@@ -39,32 +39,32 @@ cclm_operators:
     channel: stable
     namespace: openshift-kube-descheduler-operator
     operatorgroup: openshift-kube-descheduler-operator-kh5t6
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces:
       - openshift-kube-descheduler-operator
   - package: cluster-observability-operator
     channel: stable
     namespace: openshift-cluster-observability-operator
     operatorgroup: openshift-cluster-observability-operator-dr9bd
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: compliance-operator
     channel: stable
     namespace: openshift-compliance
     operatorgroup: openshift-compliance-9tpvd
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: devworkspace-operator
     channel: fast
     namespace: openshift-operators
     operatorgroup: global-operators
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: kubernetes-nmstate-operator
     channel: stable
     namespace: openshift-nmstate
     operatorgroup: nmstate-operators
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces:
       - openshift-nmstate
   - package: kubevirt-hyperconverged
@@ -75,45 +75,45 @@ cclm_operators:
     target_namespaces:
       - openshift-cnv
   - package: loki-operator
-    channel: stable-6.6
+    channel: stable-6.7
     namespace: openshift-operators-redhat
     operatorgroup: openshift-operators-redhat-rwll4
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: metallb-operator
     channel: stable
     namespace: metallb-system
     operatorgroup: metallb-operators
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: mtv-operator
-    channel: release-v2.12
+    channel: release-v5.0
     namespace: openshift-mtv
     operatorgroup: mtv-operators
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces:
       - openshift-mtv
   - package: multicluster-engine
-    channel: stable-2.17
+    channel: stable-5.0
     namespace: multicluster-engine
     operatorgroup: default
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces:
       - multicluster-engine
   - package: netobserv-operator
     channel: stable
     namespace: openshift-netobserv-operator
     operatorgroup: openshift-netobserv-operator-42xfv
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: node-healthcheck-operator
     channel: stable
     namespace: openshift-workload-availability
     operatorgroup: openshift-workload-availability-qtvtp
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: odf-operator
-    channel: stable-4.22
+    channel: stable-5.0
     namespace: openshift-storage
     operatorgroup: odf-operators
     source: redhat-operators
@@ -136,20 +136,20 @@ cclm_operators:
     channel: stable
     namespace: openshift-workload-availability
     operatorgroup: openshift-workload-availability-qtvtp
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
   - package: submariner
-    channel: stable-0.24
+    channel: stable-0.25
     namespace: submariner-operator
     operatorgroup: submariner-operators
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces:
       - submariner-operator
   - package: web-terminal
     channel: fast
     namespace: openshift-operators
     operatorgroup: global-operators
-    source: redhat-operators-v4-22
+    source: redhat-operators
     target_namespaces: []
 
 cclm_operator_csv_wait_retries: 90
